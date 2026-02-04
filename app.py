@@ -46,6 +46,9 @@ def get_db():
     return conn
 
 
+
+
+
 # -------------------------
 # INIT DATABASE (YOUR SCHEMA)
 # -------------------------
@@ -124,6 +127,12 @@ def register():
     db.close()
 
     return jsonify({"message": "User registered"}), 201
+
+
+@app.route("/")
+def health():
+    return jsonify({"status": "ok", "service": "habit-backend"}), 200
+
 
 
 @app.route("/api/login", methods=["POST"])
@@ -294,3 +303,4 @@ def toggle_habit_log():
 # =========================================================
 if __name__ == "__main__":
     app.run(debug=True, port=4444)
+
